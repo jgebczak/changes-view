@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>changes-view example</title>
+<style>body{font-family:system-ui,sans-serif;max-width:680px;margin:40px auto;padding:0 16px}</style>
+</head>
+<body>
+<div id="cv"></div>
+<script src="cv.js"></script>
+<script>
+CV.render("#cv", {
+  S: [["s","haha okay "],["d","that’s"],["i","that's"],["n",1],["s"," impressive "],["d","—"],["i","-"],["n",2],["s"," I can barely keep a cactus alive, let alone a sourdough starter"],["br"],["d","I love that you named it Gerald though."],["i","Gerald is a solid name btw."],["n",3],["s"," "],["k","Im"],["n","K"],["s"," "],["d","genuinely "],["n",4],["s","curious, do you bake every weekend or is it more of a when the mood strikes thing?"],["split"],["s","also you mentioned Devil's Head, I did that one last fall"],["d",","],["n",5],["s"," and the view from the fire tower was unreal. Totally worth all the stairs"],["n","K"]],
+  K: [[1,"Curly apostrophe → straight","style"],[2,"Em dash → hyphen","ai"],[3,"Stock reaction \"I love that...\" → plain comment","ai"],[4,"\"genuinely\" removed","ai"],[5,"Comma before \"and\" removed","style"],["K","\"Im\" and the missing final period kept (allowed minor errors)","kept"]]
+});
+</script>
+</body>
+</html>
