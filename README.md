@@ -8,14 +8,14 @@ The repo holds only the generic display code. No drafts, messages or personal da
 
 ```html
 <div id="cv"></div>
-<script src="https://cdn.jsdelivr.net/gh/USER/changes-view@v1.0.0/cv.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/USER/changes-view@v1.1.0/cv.js"></script>
 <script>
 if (window.CV) CV.render("#cv", { S: [/* segments */], K: [/* key rows */] });
 else document.getElementById("cv").textContent = "Changes view couldn't load. The polished version is below.";
 </script>
 ```
 
-Replace `USER` with your GitHub username. Always load a tagged version (`@v1.0.0`), never a branch: tagged files are cached permanently and can't change under you.
+Replace `USER` with your GitHub username. Always load a tagged version (e.g. `@v1.1.0`), never a branch: tagged files are cached permanently and can't change under you.
 
 ## What it shows
 
@@ -36,7 +36,7 @@ Replace `USER` with your GitHub username. Always load a tagged version (`@v1.0.0
 | `["k", text]` | small error kept on purpose |
 | `["n", id]` | badge: a number, or `"K"` |
 | `["br"]` | line break inside a message |
-| `["split"]` | a `---` message split |
+| `["split"]` | a `---` message split, shown as a dashed "message split" line |
 
 Put a removal right before its replacement, then the badge.
 

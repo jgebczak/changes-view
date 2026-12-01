@@ -1,8 +1,8 @@
-/*! changes-view v1.0.0 | word-level draft diff widget for Claude inline visuals */
+/*! changes-view v1.1.0 | word-level draft diff widget for Claude inline visuals */
 (function (global) {
   "use strict";
 
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var LABELS = { ai: "AI tell", style: "style rule", grammar: "grammar", other: "other", kept: "kept" };
   var TYPES = { s: 1, d: 1, i: 1, k: 1, n: 1, br: 1, split: 1 };
 
@@ -16,7 +16,8 @@
     ".cv-d{background:var(--bg-danger,#FCEBEB);color:var(--text-danger,#A32D2D);text-decoration:line-through;padding:1px 4px;border-radius:4px;margin-right:2px}",
     ".cv-i{background:var(--bg-success,#EAF3DE);color:var(--text-success,#3B6D11);padding:1px 4px;border-radius:4px}",
     ".cv-k{border-bottom:1.5px dotted var(--text-muted,#888)}",
-    ".cv-split{color:var(--text-muted,#888)}",
+    ".cv-split{display:flex;align-items:center;gap:8px;margin:6px 0;font-family:var(--font-sans,system-ui,sans-serif);font-size:11px;line-height:1.4;white-space:normal;color:var(--text-muted,#888)}",
+    ".cv-split::before,.cv-split::after{content:\"\";flex:1;border-top:0.5px dashed var(--border-strong,#c8c8c8)}",
     ".cv-n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;box-sizing:border-box;border-radius:50%;font-family:var(--font-sans,system-ui,sans-serif);font-size:11px;font-weight:500;line-height:1;vertical-align:2px;margin-left:3px}",
     ".cv-n.cv-live{cursor:help}",
     ".cc-ai{background:var(--bg-pro,#EEEDFE);color:var(--text-pro,#534AB7)}",
@@ -166,7 +167,11 @@
       S.forEach(function (seg) {
         var t = seg[0], x = seg[1];
         if (t === "br") out.appendChild(document.createTextNode("\n"));
-        else if (t === "split") out.appendChild(el("span", "cv-split", "\n---\n"));
+        else if (t === "split") {
+          var sp = el("div", "cv-split", "message split");
+          sp.setAttribute("role", "separator");
+          out.appendChild(sp);
+        }
         else if (t === "s") out.appendChild(document.createTextNode(x));
         else if (t === "k") out.appendChild(view === "diff" ? el("span", "cv-k", x) : document.createTextNode(x));
         else if (t === "n") { if (view === "diff") out.appendChild(badge(x, true)); }
